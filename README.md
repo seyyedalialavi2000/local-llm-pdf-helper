@@ -30,13 +30,13 @@ The project also includes a PDF.js viewer and an experimental chart analysis act
 Download the repository using **Code → Download ZIP**, then extract it. Alternatively, clone your copy of the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/local-llm-pdf-helper.git
+git clone https://github.com/seyyedalialavi2000/local-llm-pdf-helper.git
 cd local-llm-pdf-helper
 ```
 
-Replace `YOUR_USERNAME` with the repository owner's GitHub username.
+Repository: [seyyedalialavi2000/local-llm-pdf-helper](https://github.com/seyyedalialavi2000/local-llm-pdf-helper).
 
-Download **`llm-pdf-helper-signed.xpi`** from the repository's GitHub Releases and put it in the project root, next to `manifest.json` and the installers:
+Download **[`llm-pdf-helper-signed.xpi`](https://github.com/seyyedalialavi2000/local-llm-pdf-helper/releases/latest/download/llm-pdf-helper-signed.xpi)** from [GitHub Releases](https://github.com/seyyedalialavi2000/local-llm-pdf-helper/releases) and put it in the project root, next to `manifest.json` and the installers:
 
 ```text
 local-llm-pdf-helper/
@@ -47,7 +47,7 @@ local-llm-pdf-helper/
 └── native-host/
 ```
 
-**A source ZIP or Git clone does not include the signed XPI**, because `.gitignore` excludes `*.xpi`. The maintainer must upload this file as a release asset. Both installers require it; if no signed release is available yet, the standard installation cannot be completed.
+**A source ZIP or Git clone does not include the signed XPI**, because `.gitignore` excludes `*.xpi`. Download the signed XPI separately from the release assets. Both installers require it.
 
 Open Firefox at least once to create a profile, then close it completely before running the installer. The installers copy the extension into every Firefox profile they find in the standard profile directory.
 
@@ -183,25 +183,11 @@ Selected text and chart captures are passed to the local host for inference. No 
 └── install_windows.ps1
 ```
 
-## Publishing this project on GitHub
+## Development and releases
 
-1. Create an empty GitHub repository named `local-llm-pdf-helper` without initializing a README.
-2. From this project folder, run the following, replacing `YOUR_USERNAME`:
+Models, virtual environments, generated native-host launchers, logs, and extension packages are excluded from Git. Keep model downloads out of Git; the installer downloads them separately.
 
-   ```bash
-   git init
-   git branch -M main
-   git add .
-   git status
-   git commit -m "Initial project and installation documentation"
-   git remote add origin https://github.com/YOUR_USERNAME/local-llm-pdf-helper.git
-   git push -u origin main
-   ```
-
-3. Create a GitHub Release and attach `llm-pdf-helper-signed.xpi` as a release asset. Use a signed package built from the same source revision you publish.
-4. Replace the clone URL placeholder in this README with the real repository URL.
-
-Before committing, review the staged files. `.gitignore` excludes models, virtual environments, generated native-host launchers, logs, and extension packages. Keep model downloads out of Git; the installer downloads them separately.
+For a new release, publish the source revision and attach a matching signed package named `llm-pdf-helper-signed.xpi` as a GitHub Release asset. The installers use this package rather than rebuilding the extension from source.
 
 For source testing, Firefox's `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on…** can load the root `manifest.json`. Temporary loading does not install Python dependencies or register the native host, and it lasts only for the browser session.
 
