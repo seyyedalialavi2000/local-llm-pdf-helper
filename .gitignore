@@ -1,0 +1,24 @@
+# Models (too large for git — downloaded by installer)
+native-host/models/
+
+# Python virtual environment
+native-host/.venv/
+
+# Packaged extension
+*.xpi
+
+# macOS
+.DS_Store
+__MACOSX/
+
+# Python
+__pycache__/
+*.pyc
+
+# Machine-specific launcher (installers generate the runtime launcher)
+native-host/llm_host_launcher.sh
+native-host/llm_host_launcher.bat
+
+# Runtime logs and incomplete downloads
+*.log
+*.part
